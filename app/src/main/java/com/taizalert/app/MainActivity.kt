@@ -69,9 +69,13 @@ class MainActivity : Activity() {
         addText("الأعداد التالية مأخوذة من البلاغات المسجلة يدوياً، وليست رصداً مباشراً.", 14f)
 
         val reports = readReports()
-        val total = reports.sumOf { it.optInt("count", 0) }
+        var total = 0
 
-        addText("عدد البلاغات المسجلة: ${reports.length}", 20f)
+        for (i in 0 until reports.length()) {
+            total += reports.optJSONObject(i)?.optInt("count", 0) ?: 0
+        }
+
+        addText("عدد البلاغات المسجلة: ${reports.length()}", 20f)
         addText("مجموع الأعداد المذكورة في البلاغات: $total", 20f)
 
         addButton("＋ تسجيل بلاغ جديد") { showAddDialog() }
